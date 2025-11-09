@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clear Cache Helper</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #1a1a1a;
+            color: #fff;
+        }
+        button {
+            background: #7877c6;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+        }
+        button:hover {
+            background: #ff77c6;
+        }
+        .info {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>H-E-B App Cache Clearer</h1>
+    <div class="info">
+        <p><strong>Current URL:</strong> <span id="currentUrl"></span></p>
+        <p><strong>Expected URL:</strong> http://localhost:3001</p>
+    </div>
+    
+    <button onclick="clearLocalStorage()">Clear Local Storage</button>
+    <button onclick="reloadApp()">Reload App</button>
+    
+    <div class="info" style="margin-top: 20px;">
+        <h3>Instructions:</h3>
+        <ol>
+            <li>Click "Clear Local Storage" button above</li>
+            <li>Close this tab</li>
+            <li>Go to <strong>http://localhost:3001</strong></li>
+            <li>Press <strong>Ctrl+Shift+R</strong> (or Cmd+Shift+R on Mac) for hard refresh</li>
+        </ol>
+    </div>
+
+    <script>
+        document.getElementById('currentUrl').textContent = window.location.href;
+        
+        function clearLocalStorage() {
+            localStorage.clear();
+            sessionStorage.clear();
+            alert('Local Storage and Session Storage cleared!');
+        }
+        
+        function reloadApp() {
+            window.location.href = 'http://localhost:3001';
+        }
+    </script>
+</body>
+</html>
+
+
